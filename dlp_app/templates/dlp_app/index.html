@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DLP Lite – Content Aware</title>
+  <link rel="stylesheet" href="{% static 'dlp_app/css/style.css' %}" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+    <div>
+      <div class="brand-title">DLP Lite</div>
+      <div class="brand-sub">Content Aware</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="dashboard">
+      <i class="fa-solid fa-gauge-high"></i> Dashboard
+    </a>
+    <a href="#" class="nav-item" data-page="scan-text">
+      <i class="fa-solid fa-magnifying-glass-chart"></i> Scan Text
+    </a>
+    <a href="#" class="nav-item" data-page="scan-file">
+      <i class="fa-solid fa-file-shield"></i> Scan File
+    </a>
+    <a href="#" class="nav-item" data-page="policies">
+      <i class="fa-solid fa-list-check"></i> Policies
+    </a>
+    <a href="#" class="nav-item" data-page="incidents">
+      <i class="fa-solid fa-triangle-exclamation"></i> Incidents
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="backend-status" id="backendStatus">
+      <span class="status-dot"></span> Connecting…
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-info">
+      <i class="fa-solid fa-user-shield"></i>
+      Dept. of CSE – Cyber Security
+    </div>
+  </div>
+
+  <!-- ── PAGE: DASHBOARD ── -->
+  <div class="page active" id="page-dashboard">
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon"><i class="fa-solid fa-radar"></i></div>
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Total Scans</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon"><i class="fa-solid fa-ban"></i></div>
+        <div class="stat-value" id="stat-blocked">0</div>
+        <div class="stat-label">Blocked</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="stat-value" id="stat-allowed">0</div>
+        <div class="stat-label">Allowed</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+        <div class="stat-value" id="stat-critical">0</div>
+        <div class="stat-label">Critical Alerts</div>
+      </div>
+    </div>
+
+    <div class="flow-section">
+      <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> System Flow</h2>
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <div class="flow-icon blue"><i class="fa-solid fa-database"></i></div>
+          <div class="flow-label">Data Ingestion</div>
+          <div class="flow-desc">Collect files & text streams</div>
+        </div>
+        <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-step">
+          <div class="flow-icon purple"><i class="fa-solid fa-brain"></i></div>
+          <div class="flow-label">Content Analysis</div>
+          <div class="flow-desc">Inspect & classify content</div>
+        </div>
+        <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-step">
+          <div class="flow-icon orange"><i class="fa-solid fa-gavel"></i></div>
+          <div class="flow-label">Policy Enforcement</div>
+          <div class="flow-desc">Apply rules & controls</div>
+        </div>
+        <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="flow-step">
+          <div class="flow-icon red"><i class="fa-solid fa-bell"></i></div>
+          <div class="flow-label">Alert & Report</div>
+          <div class="flow-desc">Notify & log incidents</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recent-section">
+      <h2 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Incidents</h2>
+      <div id="dashboardIncidents" class="incident-mini-list">
+        <div class="empty-state"><i class="fa-solid fa-inbox"></i><p>No incidents yet. Run a scan!</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: SCAN TEXT ── -->
+  <div class="page" id="page-scan-text">
+    <div class="scan-card">
+      <h2><i class="fa-solid fa-magnifying-glass-chart"></i> Scan Text for Sensitive Data</h2>
+      <p class="scan-hint">Paste any text below — emails, documents, code, messages — and DLP Lite will detect sensitive data.</p>
+      <textarea id="scanTextInput" placeholder="Paste your text here…&#10;&#10;Example:&#10;My email is john@example.com&#10;Card: 4111 1111 1111 1111&#10;Password: admin123"></textarea>
+      <div class="scan-actions">
+        <button class="btn-primary" onclick="scanText()">
+          <i class="fa-solid fa-magnifying-glass"></i> Scan Now
+        </button>
+        <button class="btn-secondary" onclick="loadSample()">
+          <i class="fa-solid fa-flask"></i> Load Sample Data
+        </button>
+        <button class="btn-ghost" onclick="clearText()">
+          <i class="fa-solid fa-trash"></i> Clear
+        </button>
+      </div>
+      <div id="scanTextResult" class="result-box hidden"></div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: SCAN FILE ── -->
+  <div class="page" id="page-scan-file">
+    <div class="scan-card">
+      <h2><i class="fa-solid fa-file-shield"></i> Scan File for Sensitive Data</h2>
+      <p class="scan-hint">Upload a .txt, .csv, .log, .json, or .py file to scan for data leaks.</p>
+      <div class="file-drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <p>Click to upload or drag & drop a file</p>
+        <span>Supports: .txt, .csv, .log, .json, .py, .html, .md</span>
+      </div>
+      <input type="file" id="fileInput" accept=".txt,.csv,.log,.json,.py,.html,.md,.xml,.env" style="display:none" onchange="handleFileSelect(event)"/>
+      <div id="selectedFile" class="selected-file hidden"></div>
+      <div class="scan-actions">
+        <button class="btn-primary" id="scanFileBtn" onclick="scanFile()" disabled>
+          <i class="fa-solid fa-magnifying-glass"></i> Scan File
+        </button>
+        <button class="btn-ghost" onclick="clearFile()">
+          <i class="fa-solid fa-trash"></i> Clear
+        </button>
+      </div>
+      <div id="scanFileResult" class="result-box hidden"></div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: POLICIES ── -->
+  <div class="page" id="page-policies">
+    <div class="policies-header">
+      <h2><i class="fa-solid fa-list-check"></i> DLP Policy Rules</h2>
+      <p>These rules are stored in the SQLite database. The engine scans all input against these patterns.</p>
+    </div>
+    <div id="policiesList" class="policies-grid">
+      <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading policies…</div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: INCIDENTS ── -->
+  <div class="page" id="page-incidents">
+    <div class="incidents-header">
+      <h2><i class="fa-solid fa-triangle-exclamation"></i> Incident Log</h2>
+      <button class="btn-danger-sm" onclick="clearIncidents()">
+        <i class="fa-solid fa-trash"></i> Clear All
+      </button>
+    </div>
+    <div id="incidentsList" class="incidents-table-wrap">
+      <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading incidents…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Django CSRF token available for POST requests -->
+<script>
+  // Django CSRF token — needed for POST/DELETE requests
+  const CSRF_TOKEN = '{{ csrf_token }}';
+</script>
+<script src="{% static 'dlp_app/js/app.js' %}"></script>
+</body>
+</html>
